@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poll Details</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 my-5">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h3 class="card-title mb-3 text-primary">
+                            <%= poll.title %>
+                        </h3>
+                        <p class="card-text text-muted mb-4">
+                            <%= poll.description %>
+                        </p>
+                        <div class="mb-3">
+
+                            <ul class="list-group mb-3">
+                                <% for(let option of poll.options) { %>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <span>
+                                            <%= option.name %>
+                                        </span>
+                                        <span class="badge badge-info badge-pill">
+                                            <%= option.vote %> votes
+                                        </span>
+                                    </li>
+                                    <% } %>
+                            </ul>
+                        </div>
+                        <div class="my-4">
+                            <h5 class="mb-3">What is your option?</h5>
+                            <form action="/polls/<%= poll._id %>" method="post">
+                                <% for(let option of poll.options) { %>
+                                    <div class="custom-control custom-radio mb-2">
+                                        <input type="radio" name="option" id="<%= option._id %>"
+                                            value="<%= option._id %>" class="custom-control-input" required>
+                                        <label for="<%= option._id %>" class="custom-control-label">
+                                            <%= option.name %>
+                                        </label>
+                                    </div>
+                                    <% } %>
+                                        <button type="submit" class="btn btn-primary mt-3">Submit Your Option</button>
+                            </form>
+                        </div>
+                        <div class="mt-4">
+                            <h5 class="text-secondary">Results:</h5>
+                            <ul class="list-group">
+                                <% for(let r of result) { %>
+                                    <li class="list-group-item">
+                                        <p>
+                                            <%= r.name %> => <strong>
+                                                    <%= r.percentage.toFixed(2) %>%
+                                                </strong>
+                                        </p>
+                                    </li>
+                                    <% } %>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
